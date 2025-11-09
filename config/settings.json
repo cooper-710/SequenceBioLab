@@ -1,0 +1,37 @@
+{
+  "data_sources": {
+    "allow_unverified_sources": false,
+    "auto_refresh_on_startup": false,
+    "data_directory": "/Users/cooperrobinson/Desktop/Projects/Scouting Report/data",
+    "use_local_cache": true
+  },
+  "general": {
+    "auto_check_updates": true,
+    "auto_collapse_sidebar": false,
+    "secret_key": "b2d60b2eabc55a7a80284f9baae76906807624b960dee3dd320aa5997f5997f5",
+    "show_beta_features": true,
+    "theme": "light"
+  },
+  "integrations": {
+    "fangraphs_password": "",
+    "fangraphs_username": "",
+    "sportradar_api_key": "",
+    "statcast_cookie": "",
+    "trumedia_token": ""
+  },
+  "notifications": {
+    "email_address": "",
+    "enable_email": false,
+    "notify_on_completion": true,
+    "notify_on_failure": true
+  },
+  "reports": {
+    "auto_open_downloads": true,
+    "default_export_format": "pdf",
+    "default_opponent": "",
+    "default_pitcher_team": "AUTO",
+    "default_season_start": "2025-03-20",
+    "default_team": "AUTO",
+    "use_next_series": false
+  }
+}

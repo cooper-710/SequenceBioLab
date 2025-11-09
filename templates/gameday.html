@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Gameday - Sequence BioLab Analytics{% endblock %}
+
+{% block content %}
+<div class="page-container gameday-page">
+    <div class="page-header">
+        <div class="header-content">
+            <div>
+                <h1>Gameday Hub</h1>
+                <p class="page-subtitle">
+                    Your schedule, scouting collateral, and league context in one place.
+                </p>
+            </div>
+            <div class="header-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-wrapper gameday-grid">
+        <section class="gameday-card">
+            <h2><i class="fas fa-baseball"></i> Upcoming Schedule</h2>
+            {% if upcoming_games %}
+                <ul class="schedule-list">
+                    {% for game in upcoming_games %}
+                    <li>
+                        <div class="schedule-main">
+                            <span class="schedule-date">{{ game.date }}</span>
+                            <span class="schedule-opponent">
+                                {% if game.home %}vs{% else %}@{% endif %} {{ game.opponent }}
+                            </span>
+                        </div>
+                        <div class="schedule-meta">
+                            <span>{{ game.time }}</span>
+                            {% if game.venue %}
+                            <span>{{ game.venue }}</span>
+                            {% endif %}
+                            {% if game.series %}
+                            <span>{{ game.series }}</span>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-state">
+                    No games on the calendar yet. Check back once the season schedule is released.
+                </p>
+            {% endif %}
+        </section>
+
+        <section class="gameday-card">
+            <h2><i class="fas fa-file-pdf"></i> Latest Series Reports</h2>
+            {% if recent_reports %}
+                <ul class="reports-list">
+                    {% for report in recent_reports %}
+                    <li>
+                        <a href="{{ report.url }}">
+                            <span class="report-title">{{ report.title }}</span>
+                            <span class="report-meta">{{ report.generated_at }}</span>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-state">
+                    Generate a scouting report to populate this section.
+                </p>
+            {% endif %}
+        </section>
+
+        <section class="gameday-card">
+            <h2><i class="fas fa-clipboard"></i> Staff Notes</h2>
+            <p class="empty-state">
+                Coaching notes will surface here once the admin workspace is enabled.
+            </p>
+        </section>
+
+        <section class="gameday-card">
+            <h2><i class="fas fa-chart-line"></i> League Leaders</h2>
+            {% if league_leader_groups %}
+                <div class="leaders-columns">
+                    {% for group in league_leader_groups %}
+                    <div class="leaders-group">
+                        <h3>{{ group.group }}</h3>
+                        <div class="leaders-grid">
+                            {% for category in group.categories %}
+                            <div class="leaders-card">
+                                <h4>{{ category.label }}</h4>
+                                <ul>
+                                    {% for entry in category.entries %}
+                                    <li>
+                                        <span class="leader-rank">#{{ entry.rank }}</span>
+                                        <a class="leader-link" href="{{ url_for('player_database') }}?player={{ entry.player | urlencode }}">
+                                            {{ entry.player }}
+                                        </a>
+                                        <span class="leader-team">{{ entry.team }}</span>
+                                        <span class="leader-value">{{ entry.value }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-state">Leaderboards are currently unavailable.</p>
+            {% endif %}
+        </section>
+
+        <section class="gameday-card">
+            <h2><i class="fas fa-trophy"></i> Standings</h2>
+            <div class="standings-controls">
+                <div class="standings-tabs">
+                    <a class="standings-tab {% if standings_view == 'division' %}active{% endif %}"
+                       href="{{ url_for('gameday', standings_view='division', division_id=selected_division_id) }}">
+                        Division
+                    </a>
+                    <a class="standings-tab {% if standings_view == 'wildcard' %}active{% endif %}"
+                       href="{{ url_for('gameday', standings_view='wildcard', league_id=selected_league_id) }}">
+                        Wild Card
+                    </a>
+                </div>
+                {% if standings_view == 'division' %}
+                <form method="get" class="standings-form">
+                    <input type="hidden" name="standings_view" value="division">
+                    <select name="division_id" class="standings-select" onchange="this.form.submit()">
+                        {% for option in division_options %}
+                        <option value="{{ option.id }}"
+                                {% if option.id == selected_division_id %}selected{% endif %}>
+                            {{ option.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </form>
+                {% else %}
+                <form method="get" class="standings-form">
+                    <input type="hidden" name="standings_view" value="wildcard">
+                    <select name="league_id" class="standings-select" onchange="this.form.submit()">
+                        {% for option in league_options %}
+                        <option value="{{ option.id }}"
+                                {% if option.id == selected_league_id %}selected{% endif %}>
+                            {{ option.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </form>
+                {% endif %}
+            </div>
+            {% if standings_data and standings_data.rows %}
+                <h3 class="standings-division">{{ standings_data.title }}</h3>
+                <table class="standings-table">
+                    <thead>
+                        <tr>
+                            <th>Team</th>
+                            <th>W</th>
+                            <th>L</th>
+                            <th>GB</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in standings_data.rows %}
+                        <tr class="{% if row.is_user_team %}is-user-team{% endif %}">
+                            <td>{{ row.team }}</td>
+                            <td>{{ row.wins }}</td>
+                            <td>{{ row.losses }}</td>
+                            <td>{{ row.games_back }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty-state">Standings are currently unavailable.</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}
+

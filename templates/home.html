@@ -1,0 +1,529 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Sequence BioLab Analytics{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">Sequence BioLab</span>
+                <span class="title-accent">Analytics</span>
+            </h1>
+            <p class="hero-subtitle">Professional baseball scouting and analysis platform powered by advanced metrics and comprehensive data visualization</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('scouting_report') }}" class="btn-hero-primary">
+                    <i class="fas fa-rocket"></i>
+                    <span>Get Started</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="{{ url_for('visuals') }}" class="btn-hero-secondary">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Explore Visuals</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-icon-circle">
+                <img src="{{ url_for('static', filename='sequence-logo.png') }}" alt="Sequence Logo" class="hero-logo">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Features Grid -->
+    <div class="features-section">
+        <div class="section-header">
+            <h2 class="section-title">Platform Features</h2>
+            <p class="section-description">Comprehensive tools for advanced baseball analytics and scouting</p>
+        </div>
+        
+        <div class="features-grid">
+            <a href="{{ url_for('scouting_report') }}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="card-gradient"></div>
+                    <div class="feature-content">
+                        <div class="feature-icon-wrapper">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3>Scouting Reports</h3>
+                        <p>Generate comprehensive scouting reports with advanced analytics, heatmaps, and performance metrics for players and teams.</p>
+                        <div class="feature-footer">
+                            <span class="feature-link">Get Started <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="{{ url_for('player_database') }}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="card-gradient"></div>
+                    <div class="feature-content">
+                        <div class="feature-icon-wrapper">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Player Database</h3>
+                        <p>Comprehensive player database with advanced search, filtering, and detailed profiles with multi-season statistics.</p>
+                        <div class="feature-footer">
+                            <span class="feature-link">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="{{ url_for('visuals') }}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="card-gradient"></div>
+                    <div class="feature-content">
+                        <div class="feature-icon-wrapper">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Data Visualizations</h3>
+                        <p>Interactive analytics and insights including heatmaps, spray charts, timelines, and advanced performance metrics.</p>
+                        <div class="feature-footer">
+                            <span class="feature-link">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="{{ url_for('pitchviz') }}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="card-gradient"></div>
+                    <div class="feature-content">
+                        <div class="feature-icon-wrapper">
+                            <i class="fas fa-baseball"></i>
+                        </div>
+                        <h3>PitchViz</h3>
+                        <p>Advanced pitch visualization with interactive 3D trajectories, movement profiles, and comprehensive heat maps.</p>
+                        <div class="feature-footer">
+                            <span class="feature-link">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="{{ url_for('mocap') }}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="card-gradient"></div>
+                    <div class="feature-content">
+                        <div class="feature-icon-wrapper">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <h3>Mocap</h3>
+                        <p>Motion capture analysis and biomechanical data visualization for advanced player movement pattern analysis.</p>
+                        <div class="feature-footer">
+                            <span class="feature-link">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="{{ url_for('contractviz') }}" class="feature-card-link">
+                <div class="feature-card">
+                    <div class="card-gradient"></div>
+                    <div class="feature-content">
+                        <div class="feature-icon-wrapper">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>ContractViz</h3>
+                        <p>Contract analysis and value visualization tools for evaluating player contracts and market comparisons.</p>
+                        <div class="feature-footer">
+                            <span class="feature-link">Explore <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<style>
+.landing-page {
+    padding: 0;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Hero Section */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 4rem 2rem;
+    margin-bottom: 4rem;
+    background: var(--color-layer-card);
+    border-radius: 24px;
+    border: 1px solid var(--color-layer-border);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-elevated);
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 127, 0, 0.1), transparent);
+    border-radius: 50%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, rgba(255, 127, 0, 0.15), rgba(255, 149, 0, 0.1));
+    border: 2px solid rgba(255, 127, 0, 0.3);
+    border-radius: 50px;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hero-badge i {
+    font-size: 1.1rem;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-bright));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.title-accent {
+    color: var(--color-text-primary);
+    font-size: 3rem;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-hero-primary,
+.btn-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-hero-primary {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-bright));
+    color: var(--color-text-primary);
+    box-shadow: 0 4px 20px rgba(255, 127, 0, 0.3);
+}
+
+.btn-hero-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(255, 127, 0, 0.4);
+    gap: 1rem;
+}
+
+.btn-hero-secondary {
+    background: transparent;
+    border-color: var(--color-border-strong);
+    color: var(--color-text-secondary);
+}
+
+.btn-hero-secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: rgba(255, 127, 0, 0.1);
+}
+
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-icon-circle {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, rgba(255, 127, 0, 0.2), rgba(255, 149, 0, 0.1));
+    border: 4px solid rgba(255, 127, 0, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 4s ease-in-out infinite;
+    box-shadow: 0 0 60px rgba(255, 127, 0, 0.2);
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-logo {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 127, 0, 0.4));
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 60px rgba(255, 127, 0, 0.2);
+    }
+    50% { 
+        transform: scale(1.08);
+        box-shadow: 0 0 80px rgba(255, 127, 0, 0.3);
+    }
+}
+
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0);
+    }
+    50% { 
+        transform: translateY(-15px);
+    }
+}
+
+/* Features Section */
+.features-section {
+    margin-bottom: 4rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+}
+
+.section-description {
+    font-size: 1.1rem;
+    color: var(--color-text-subtle);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.feature-card {
+    background: var(--color-layer-card);
+    border: 1px solid var(--color-layer-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: var(--shadow-floating);
+}
+
+.card-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+    z-index: 1;
+}
+
+.feature-card:hover .card-gradient {
+    transform: translateX(100%);
+}
+
+.feature-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(255, 127, 0, 0.25);
+}
+
+.feature-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.feature-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(255, 127, 0, 0.15), rgba(255, 149, 0, 0.1));
+    border: 2px solid rgba(255, 127, 0, 0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon-wrapper {
+    background: linear-gradient(135deg, rgba(255, 127, 0, 0.25), rgba(255, 149, 0, 0.2));
+    border-color: var(--color-accent);
+    transform: scale(1.1) rotate(5deg);
+}
+
+.feature-icon-wrapper i {
+    color: var(--color-accent);
+    font-size: 1.75rem;
+}
+
+.feature-content h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+}
+
+.feature-content p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.feature-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.feature-link {
+    color: var(--color-accent);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+}
+
+.feature-card:hover .feature-link {
+    gap: 0.75rem;
+}
+
+.feature-link i {
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-link i {
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .title-accent {
+        font-size: 2.5rem;
+    }
+    
+    .hero-icon-circle {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .hero-logo {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 1.5rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .title-accent {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
